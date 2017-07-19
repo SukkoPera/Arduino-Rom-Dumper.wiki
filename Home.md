@@ -2,6 +2,30 @@ Welcome to the Arduino-Rom-Dumper wiki!
 
 ## Wiring
 
+## Basic ideas
+- Arduino pins 3-10 are connected to the ROM data bus (D0-D7)
+- 2 74595 serial-to-parallel shift registers ICs are used to drive the address bus, allowing up to 16-bit addresses (A0-A15)
+  - Use 74HCT595 if possible, but 74HC595 seems to work fine, too
+- Arduino pins A0/A1/A2 are used to drive the shift registers
+
+## Wiring Diagram
+
+### Arduino:
+
+| Pin No. | Destination                    |
+|---------|--------------------------------|
+| 3       | 2332 pin 13                    |
+| 4       | 2332 pin 14                    |
+| 5       | 2332 pin 15                    |
+| 6       | 2332 pin 16                    |
+| 7       | 2332 pin 17                    |
+| 8       | 2332 pin 9                     |
+| 9       | 2332 pin 10                    |
+| 10      | 2332 pin 11                    |
+| A0      | 74595-1 pin 12, 74595-2 pin 12 |
+| A1      | 74595-1 pin 14                 |
+| A2      | 74595-1 pin 11, 74595-2 pin 11 |
+
 ### 74595-1:
 
 | Pin No. | Pin Name | Destination    |
