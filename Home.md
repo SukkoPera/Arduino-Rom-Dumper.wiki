@@ -4,8 +4,9 @@ Welcome to the Arduino-Rom-Dumper wiki!
 
 ## Basic ideas
 - Arduino pins 3-10 are connected to the ROM data bus (D0-D7)
-- 2 74595 serial-to-parallel shift registers ICs are used to drive the address bus, allowing up to 16-bit addresses (A0-A15)
+- 2x 74595 serial-in, parallel-out shift registers ICs are used to drive the address bus, allowing up to 16-bit addresses (A0-A15)
   - Use 74HCT595 if possible, but 74HC595 seems to work fine, too
+  - Unlatched shift registers (such as 74164) should work as well
 - Arduino pins A0/A1/A2 are used to drive the shift registers
 
 ## Wiring Diagram
